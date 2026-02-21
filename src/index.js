@@ -16,6 +16,10 @@ const { errorMiddleware } = require("./utils/error.middleware.js");
 
 void connectDB();
 
+const path = require("path");
+
+app.use(express.static(path.join(__dirname, "public")));
+
 const { app_router } = require("./routes/index");
 
 console.log(require("fs").readdirSync(__dirname));
