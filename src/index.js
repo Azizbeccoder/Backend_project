@@ -2,7 +2,13 @@ const express = require("express");
 const app = express();
 
 const swaggerUi = require("swagger-ui-express");
+
+// admin / full swagger
 const swaggerSpec = require("./swagger");
+
+// user swagger
+const userSwaggerSpec = require("./swagger.user");
+
 
 const { PORT, NODE_ENV } = require("./utils/secret");
 const { connectDB } = require("./utils/database.config.js");
@@ -12,8 +18,13 @@ void connectDB();
 
 const { app_router } = require("./routes/index");
 
-// Swagger route
+console.log(require("fs").readdirSync(__dirname));
+
+// Admin (or full) Swagger
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+// User Swagger
+app.use("/api-docs/user", swaggerUi.serve, swaggerUi.setup(userSwaggerSpec));
 
 app.use("/", app_router);
 
